@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =========================================================
+       PAGE META
+       Update the title, description and Open Graph tags here
+       if your target role changes.
+       ========================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katikadala Kartheek | Full Stack Developer (.NET &amp; React)</title>
+  <meta name="description" content="Katikadala Kartheek – Programmer Analyst at Cognizant with 1+ year of experience building web applications with ASP.NET Core MVC, ASP.NET Core Web API, Entity Framework Core, SQL Server, React and Azure.">
+  <meta name="author" content="Katikadala Kartheek">
+  <meta name="theme-color" content="#1F5F5B">
+
+  <!-- Open Graph (used when the link is shared on LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Katikadala Kartheek | Full Stack Developer (.NET & React)">
+  <meta property="og:description" content="Programmer Analyst at Cognizant building web applications with ASP.NET Core, Entity Framework Core, SQL Server, React and Azure.">
+  <!-- TODO: After deploying to GitHub Pages, add your live site URL:
+       <meta property="og:url" content="https://YOUR-USERNAME.github.io/"> -->
+
+  <!-- Fonts: editorial serif for headings, clean sans for body.
+       If Google Fonts fails to load, the system font fallbacks below are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+
+  <!-- Structured data (only verified résumé details).
+       TODO: When you have LinkedIn/GitHub URLs, add them as:
+       "sameAs": ["https://www.linkedin.com/in/...", "https://github.com/..."] -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Katikadala Kartheek",
+    "jobTitle": "Programmer Analyst",
+    "worksFor": { "@type": "Organization", "name": "Cognizant" },
+    "email": "mailto:katikadalakarthik123@gmail.com",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Jawaharlal Nehru Technological University Gurajada Vizianagaram (JNTUGV)" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Amalapuram", "addressRegion": "Andhra Pradesh", "addressCountry": "IN" },
+    "knowsAbout": ["C#", "ASP.NET Core MVC", "ASP.NET Core Web API", "Entity Framework Core", "SQL Server", "React", "Azure"]
+  }
+  </script>
+
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS
+       Change colours and spacing in one place.
+       ========================================================= */
+    :root {
+      /* Core palette (3 main colours) */
+      --bg: #F6F3EE;          /* warm off-white background */
+      --ink: #22252A;         /* charcoal text */
+      --accent: #1F5F5B;      /* deep teal accent */
+
+      /* Supporting neutrals derived from the palette */
+      --surface: #FBFAF7;
+      --line: #DDD6CA;
+      --muted: #575C63;
+      --accent-soft: #E2ECEA;
+      --accent-dark: #174A47;
+
+      /* Type */
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Spacing & layout */
+      --space-1: .5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2.5rem;
+      --space-5: 4.5rem;
+      --container: 1080px;
+      --radius: 6px;
+      --nav-h: 64px;
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: var(--font-serif); line-height: 1.2; margin: 0; color: var(--ink); }
+    p { margin: 0 0 var(--space-2); }
+    ul { margin: 0; padding: 0; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-dark); }
+
+    /* Visible keyboard focus everywhere */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 1.25rem; }
+
+    .skip-link {
+      position: absolute; left: 1rem; top: -100px; z-index: 100;
+      background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: var(--radius);
+    }
+    .skip-link:focus { top: 1rem; color: #fff; }
+
+    /* Offset anchor jumps so headings are not hidden behind the sticky nav */
+    section[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
+
+    /* =========================================================
+       3. NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 243, 238, .94);
+      backdrop-filter: saturate(140%) blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
+
+    .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); font-weight: 600; }
+    .brand-mark {
+      display: grid; place-items: center; width: 34px; height: 34px;
+      background: var(--accent); color: #fff; border-radius: 4px;
+      font-family: var(--font-serif); font-size: .95rem; letter-spacing: .02em;
+    }
+    .brand:hover { color: var(--ink); }
+
+    .nav-links { display: flex; gap: .25rem; list-style: none; }
+    .nav-links a {
+      display: block; padding: .45rem .7rem; border-radius: 4px;
+      color: var(--muted); text-decoration: none; font-size: .93rem; font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
+    .nav-links a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+
+    .nav-toggle {
+      display: none; background: none; border: 1px solid var(--line); border-radius: var(--radius);
+      width: 44px; height: 44px; font-size: 1.4rem; color: var(--ink); cursor: pointer; padding: 0;
+    }
+
+    /* =========================================================
+       4. BUTTONS & TAGS
+       ========================================================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 44px; padding: .6rem 1.15rem; border-radius: var(--radius);
+      font-family: var(--font-sans); font-size: .95rem; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); color: #fff; }
+    .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+    .btn-outline:hover { background: var(--ink); color: var(--bg); }
+    .btn-ghost { color: var(--accent); padding-left: .4rem; padding-right: .4rem; }
+    .btn-ghost:hover { color: var(--accent-dark); text-decoration: underline; }
+
+    /* Inline SVG icons */
+    .icon {
+      width: 1.1em; height: 1.1em; flex-shrink: 0; vertical-align: -0.18em;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; }
+    .tag {
+      font-size: .82rem; padding: .2rem .6rem; border: 1px solid var(--line);
+      background: var(--surface); border-radius: 3px; color: var(--ink); white-space: nowrap;
+    }
+
+    .label {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+    }
+
+    /* =========================================================
+       5. HERO / INTRODUCTION
+       ========================================================= */
+    .hero { padding: var(--space-5) 0 var(--space-4); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); letter-spacing: -.01em; margin: .6rem 0 .4rem; }
+    .hero .role { font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--muted); margin-bottom: var(--space-3); }
+    .hero .role strong { color: var(--ink); font-weight: 600; }
+    .hero .summary { max-width: 58ch; font-size: 1.05rem; }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; margin: var(--space-3) 0; color: var(--muted); font-size: .93rem; }
+    .hero-meta .icon { color: var(--accent); margin-right: .35rem; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+    /* "At a glance" card */
+    .glance {
+      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+      border-radius: var(--radius); padding: var(--space-3);
+    }
+    .glance-head { display: flex; align-items: center; gap: 1rem; margin-bottom: var(--space-3); }
+    /* Initials placeholder.
+       To use a real photo, replace the <div class="avatar"> with:
+       <img class="avatar" src="your-photo.jpg" alt="Portrait of Katikadala Kartheek" width="72" height="72" loading="lazy"> */
+    .avatar {
+      width: 72px; height: 72px; flex-shrink: 0; border-radius: 50%;
+      display: grid; place-items: center; object-fit: cover;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
+      font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700;
+    }
+    .glance dl { margin: 0; display: grid; gap: .85rem; }
+    .glance dt { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .glance dd { margin: .1rem 0 0; font-weight: 500; }
+
+    /* =========================================================
+       6. SECTIONS (shared editorial layout: label column + content)
+       ========================================================= */
+    .section { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
+    .section-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-4); }
+    .section-head { position: relative; }
+    .section-head .num { display: block; font-family: var(--font-mono); font-size: .8rem; color: var(--accent); margin-bottom: .35rem; }
+    .section-head h2 { font-size: 1.7rem; }
+    .section-head::after { content: ""; display: block; width: 36px; height: 2px; background: var(--accent); margin-top: .9rem; }
+
+    /* About */
+    .about-text { max-width: 68ch; font-size: 1.04rem; }
+    .targets { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius) var(--radius) 0; }
+    .targets p { margin: .25rem 0 0; }
+
+    /* Experience */
+    .role-card { padding-left: var(--space-3); border-left: 2px solid var(--line); position: relative; }
+    .role-card::before {
+      content: ""; position: absolute; left: -7px; top: .5rem;
+      width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+    }
+    .role-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; }
+    .role-card h3 { font-size: 1.35rem; }
+    .role-company { font-weight: 600; color: var(--accent); }
+    .role-dates { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); white-space: nowrap; }
+    .role-location { color: var(--muted); font-size: .92rem; margin: .15rem 0 var(--space-2); }
+
+    .bullets { list-style: none; display: grid; gap: .55rem; margin-bottom: var(--space-3); }
+    .bullets li { position: relative; padding-left: 1.2rem; }
+    .bullets li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 2px; background: var(--accent); }
+
+    /* Skills */
+    .skills-list { margin: 0; display: grid; gap: 0; }
+    .skill-row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+    .skill-row:last-child { border-bottom: 1px solid var(--line); }
+    .skill-row dt { font-weight: 600; }
+    .skill-row dd { margin: 0; }
+    .skill-note { color: var(--muted); font-size: .88rem; margin-top: var(--space-2); }
+
+    /* Projects */
+    .projects { display: grid; gap: var(--space-3); }
+    .project {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: var(--space-3); transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .project:hover { border-color: #C9C0B1; box-shadow: 0 6px 18px rgba(34, 37, 42, .06); }
+    .project-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: center; margin-bottom: .6rem; }
+    .project h3 { font-size: 1.3rem; }
+    .badge {
+      font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+      padding: .2rem .55rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; white-space: nowrap;
+    }
+    .project-purpose { color: var(--muted); }
+    .project h4 { font-family: var(--font-sans); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: var(--space-2) 0 .5rem; }
+    .project .bullets { margin-bottom: var(--space-2); }
+
+    /* Education */
+    .edu-list { list-style: none; display: grid; gap: var(--space-3); }
+    .edu-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; padding-bottom: var(--space-3); border-bottom: 1px dashed var(--line); }
+    .edu-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .edu-item h3 { font-size: 1.15rem; }
+    .edu-item .inst { color: var(--muted); }
+    .edu-side { text-align: right; }
+    .edu-side .role-dates { display: block; }
+    .edu-score { font-weight: 600; font-size: .92rem; }
+    .languages { margin-top: var(--space-4); }
+    .languages h3 { font-family: var(--font-sans); font-size: .95rem; font-weight: 600; margin-bottom: .6rem; }
+
+    /* Contact */
+    .contact { background: var(--ink); color: #EDEAE4; border-bottom: 0; }
+    .contact .section-head h2, .contact h3 { color: #fff; }
+    .contact .section-head .num { color: #9FCBC6; }
+    .contact .section-head::after { background: #9FCBC6; }
+    .contact p { max-width: 60ch; }
+    .contact-list { list-style: none; display: grid; gap: .7rem; margin: var(--space-3) 0; }
+    .contact-list li { display: flex; align-items: center; gap: .7rem; overflow-wrap: anywhere; }
+    .contact-list .icon { color: #9FCBC6; width: 1.2em; height: 1.2em; }
+    .contact-list a { color: #fff; }
+    .contact-list a:hover { color: #9FCBC6; }
+    .contact .btn-primary { background: #fff; color: var(--ink); }
+    .contact .btn-primary:hover { background: #9FCBC6; color: var(--ink); }
+    .contact .btn-outline { border-color: #EDEAE4; color: #EDEAE4; }
+    .contact .btn-outline:hover { background: #EDEAE4; color: var(--ink); }
+    .contact :focus-visible { outline-color: #9FCBC6; }
+
+    /* Footer */
+    .site-footer { background: var(--ink); color: #B9B5AE; border-top: 1px solid #3A3E45; padding: var(--space-3) 0; font-size: .9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; align-items: center; }
+    .site-footer p { margin: 0; }
+    .site-footer a { color: #fff; text-decoration: none; }
+    .site-footer a:hover { color: #9FCBC6; }
+
+    /* =========================================================
+       7. SUBTLE ENTRANCE ANIMATION (disabled for reduced motion)
+       ========================================================= */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .no-js .reveal { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition: none !important; }
+    }
+
+    /* =========================================================
+       8. RESPONSIVE
+       ========================================================= */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .section-grid { grid-template-columns: 1fr; gap: var(--space-3); }
+      .skill-row { grid-template-columns: 1fr; gap: .4rem; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-toggle { display: inline-grid; place-items: center; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: .5rem 1.25rem 1rem;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        box-shadow: 0 10px 20px rgba(34, 37, 42, .06);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: .8rem .25rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+      .nav-links li:last-child a { border-bottom: 0; }
+      .nav-links a.active { box-shadow: none; }
+    }
+
+    @media (max-width: 560px) {
+      :root { --space-5: 3rem; --space-4: 2rem; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .contact .btn { width: 100%; }
+      .brand-name { display: none; }
+      .edu-item { grid-template-columns: 1fr; }
+      .edu-side { text-align: left; }
+      .role-card { padding-left: var(--space-2); }
+      .glance, .project { padding: var(--space-2); }
+    }
+  </style>
+</head>
+
+<body class="no-js">
+  <!-- =========================================================
+       ICONS (inline SVG sprite - no external icon font needed)
+       Use an icon with: <svg class="icon" aria-hidden="true"><use href="#i-NAME"></use></svg>
+       ========================================================= -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></symbol>
+    <symbol id="i-geo-alt" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M2.5 12.5h19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x-lg" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-telephone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.75c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-box-arrow-up-right" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================================================
+       NAVIGATION
+       ========================================================= -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Katikadala Kartheek – back to top">
+        <span class="brand-mark" aria-hidden="true">KK</span>
+        <span class="brand-name">Katikadala Kartheek</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <!-- Certifications link omitted: none listed on the résumé.
+             Add <li><a href="#certifications">Certifications</a></li> if you add that section. -->
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =========================================================
+         HERO / PROFESSIONAL INTRODUCTION
+         ========================================================= -->
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="label">Programmer Analyst · Cognizant</span>
+          <h1 id="hero-name">Katikadala Kartheek</h1>
+          <p class="role"><strong>Full Stack Developer</strong> — .NET &amp; React</p>
+
+          <p class="summary">
+            I build web applications with ASP.NET Core MVC and Web API, Entity Framework Core and SQL Server,
+            following Clean Architecture with service and repository layers, and deploy them to Azure.
+            I'm looking for a full-time developer role on the .NET stack.
+          </p>
+
+          <ul class="hero-meta">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo-alt"></use></svg>Amalapuram, Andhra Pradesh, India</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg>1+ year professional experience</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>View experience</a>
+            <!-- RÉSUMÉ DOWNLOAD: upload your PDF to the repository root with this exact
+                 filename, or change "Kartheek_Resume.pdf" here and in the Contact section. -->
+            <a class="btn btn-outline" href="Kartheek_Resume.pdf" download><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>Download résumé</a>
+            <a class="btn btn-ghost" href="mailto:katikadalakarthik123@gmail.com"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-envelope"></use></svg>Email me</a>
+
+            <!-- TODO: Add LinkedIn URL, then uncomment:
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg>LinkedIn</a>
+            -->
+            <!-- TODO: Add GitHub URL, then uncomment:
+            <a class="btn btn-ghost" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>GitHub</a>
+            -->
+          </div>
+        </div>
+
+        <aside class="glance reveal" aria-label="Profile at a glance">
+          <div class="glance-head">
+            <!-- Replace this initials block with an <img class="avatar" ...> to show a photo (see CSS comment). -->
+            <div class="avatar" aria-hidden="true">KK</div>
+            <div>
+              <span class="label">At a glance</span>
+              <div style="font-weight:600">Open to full-time roles</div>
+            </div>
+          </div>
+          <dl>
+            <div><dt>Current role</dt><dd>Programmer Analyst, Cognizant (Jun 2025 – Present)</dd></div>
+            <div><dt>Core stack</dt><dd>C#, ASP.NET Core, EF Core, SQL Server, React, Azure</dd></div>
+            <div><dt>Education</dt><dd>B.Tech, Electrical &amp; Electronics Engineering (2025)</dd></div>
+            <div><dt>Languages</dt><dd>English, Telugu</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT
+         ========================================================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container section-grid">
+        <div class="section-head"><span class="num">01</span><h2 id="about-title">About</h2></div>
+        <div class="about-text reveal">
+          <p>
+            I'm a Programmer Analyst at Cognizant in Chennai with over a year of experience designing and developing
+            enterprise web applications end to end. My work centres on the .NET stack — C#, ASP.NET Core MVC and
+            ASP.NET Core Web API — with Entity Framework Core and SQL Server for data access.
+          </p>
+          <p>
+            I focus on backend development: building RESTful APIs, structuring code with Clean Architecture, services and
+            repositories, writing middleware for logging and global exception handling, and securing endpoints with JWT
+            authentication. I've deployed applications to Azure App Service with Azure SQL Database, and I work with
+            React and JavaScript on the front end.
+          </p>
+          <p>
+            I communicate clearly and have experience with client-facing requirements gathering and stakeholder collaboration.
+          </p>
+          <!-- TODO: Adjust target roles if needed. -->
+          <div class="targets">
+            <span class="label">Roles I'm targeting</span>
+            <p>.NET Developer · ASP.NET Core Developer · Full Stack Developer (.NET &amp; React)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXPERIENCE (reverse chronological — add newer roles above)
+         ========================================================= -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container section-grid">
+        <div class="section-head"><span class="num">02</span><h2 id="experience-title">Experience</h2></div>
+        <div>
+          <article class="role-card reveal">
+            <div class="role-top">
+              <h3>Programmer Analyst</h3>
+              <span class="role-dates">June 2025 – Present</span>
+            </div>
+            <div class="role-company">Cognizant</div>
+            <div class="role-location"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo-alt"></use></svg> Chennai, India</div>
+
+            <ul class="bullets">
+              <li>Develop web applications using ASP.NET Core MVC and ASP.NET Core Web API.</li>
+              <li>Build backend systems following Clean Architecture principles with a service layer and the Repository pattern.</li>
+              <li>Develop and consume RESTful APIs with proper routing, validation and error handling.</li>
+              <li>Implement middleware components for request handling, logging and global exception management.</li>
+              <li>Integrate Entity Framework Core with SQL Server for database operations and data persistence.</li>
+              <li>Deploy applications to Azure App Service and configure Azure SQL Database for cloud-hosted solutions.</li>
+              <li>Work with JavaScript, AJAX and React (fundamentals) to build dynamic UI interactions.</li>
+            </ul>
+
+            <ul class="tags" aria-label="Technologies used">
+              <li class="tag">C#</li>
+              <li class="tag">ASP.NET Core MVC</li>
+              <li class="tag">ASP.NET Core Web API</li>
+              <li class="tag">Entity Framework Core</li>
+              <li class="tag">SQL Server</li>
+              <li class="tag">Azure App Service</li>
+              <li class="tag">Azure SQL Database</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">AJAX</li>
+              <li class="tag">React</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SKILLS (grouped; no proficiency percentages)
+         ========================================================= -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container section-grid">
+        <div class="section-head"><span class="num">03</span><h2 id="skills-title">Skills</h2></div>
+        <div class="reveal">
+          <dl class="skills-list">
+            <div class="skill-row">
+              <dt>Programming language</dt>
+              <dd><ul class="tags"><li class="tag">C#</li></ul></dd>
+            </div>
+            <div class="skill-row">
+              <dt>Backend</dt>
+              <dd><ul class="tags">
+                <li class="tag">ASP.NET Core MVC</li><li class="tag">ASP.NET Core Web API</li>
+                <li class="tag">REST APIs</li><li class="tag">Middleware</li><li class="tag">JWT Authentication</li>
+              </ul></dd>
+            </div>
+            <div class="skill-row">
+              <dt>Frontend</dt>
+              <dd><ul class="tags">
+                <li class="tag">HTML</li><li class="tag">CSS</li><li class="tag">JavaScript</li>
+                <li class="tag">React</li><li class="tag">AJAX</li><li class="tag">Axios / Fetch API</li>
+              </ul></dd>
+            </div>
+            <div class="skill-row">
+              <dt>Databases &amp; ORM</dt>
+              <dd><ul class="tags">
+                <li class="tag">MS SQL Server</li><li class="tag">Entity Framework Core</li><li class="tag">Azure SQL Database</li>
+              </ul></dd>
+            </div>
+            <div class="skill-row">
+              <dt>Cloud &amp; DevOps</dt>
+              <dd><ul class="tags">
+                <li class="tag">Azure App Service</li><li class="tag">GitHub Actions (introductory)</li>
+              </ul></dd>
+            </div>
+            <div class="skill-row">
+              <dt>Architecture &amp; practices</dt>
+              <dd><ul class="tags">
+                <li class="tag">Clean Architecture</li><li class="tag">Repository &amp; Service patterns</li>
+                <li class="tag">Dependency Injection</li><li class="tag">DTOs</li><li class="tag">Microservices (basic)</li>
+              </ul></dd>
+            </div>
+            <div class="skill-row">
+              <dt>Tools &amp; source control</dt>
+              <dd><ul class="tags">
+                <li class="tag">Git</li><li class="tag">Visual Studio</li>
+              </ul></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS
+         Both projects are listed on the résumé under "Key Projects"
+         separately from work experience, so they are labelled as
+         personal projects. Change the badge if that is incorrect.
+         ========================================================= -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container section-grid">
+        <div class="section-head"><span class="num">04</span><h2 id="projects-title">Projects</h2></div>
+        <div class="projects">
+
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>MoneyScope — Expense Tracker</h3>
+              <span class="badge">Personal project</span>
+            </div>
+            <p class="project-purpose">
+              A full-stack personal finance application for tracking expenses, custom categories,
+              subscriptions, loans and EMIs in one place.
+            </p>
+
+            <h4>What I built</h4>
+            <ul class="bullets">
+              <li>Built the application end to end with an ASP.NET Core Web API backend and a React front end.</li>
+              <li>Developed secure RESTful APIs for expenses, custom categories, subscriptions, loans and EMIs.</li>
+              <li>Implemented JWT authentication with claims-based user identification, protected endpoints and custom middleware.</li>
+              <li>Applied Clean Architecture with repository–service patterns, DTOs, dependency injection and validation.</li>
+              <li>Created a dashboard with monthly and yearly summaries, category-wise expenses, recent transactions, due payments and expense comparisons.</li>
+            </ul>
+
+            <ul class="tags" aria-label="Technologies used">
+              <li class="tag">ASP.NET Core Web API</li><li class="tag">React</li><li class="tag">C#</li>
+              <li class="tag">Entity Framework Core</li><li class="tag">SQL Server</li><li class="tag">JWT</li>
+              <li class="tag">Azure App Service</li>
+            </ul>
+            <!-- TODO: Add links if available, e.g.
+            <p style="margin-top:1rem">
+              <a href="https://github.com/YOUR-USERNAME/moneyscope" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg> Source code</a>
+              &nbsp;·&nbsp;
+              <a href="https://YOUR-LIVE-DEMO-URL" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box-arrow-up-right"></use></svg> Live demo</a>
+            </p>
+            -->
+          </article>
+
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>E-Commerce Web Application</h3>
+              <span class="badge">Personal project</span>
+            </div>
+            <p class="project-purpose">
+              An e-commerce application with an ASP.NET Core Web API backend and a React front end,
+              covering product management, user operations and order processing.
+            </p>
+
+            <h4>What I built</h4>
+            <ul class="bullets">
+              <li>Designed and developed RESTful APIs for product management, user operations and order processing.</li>
+              <li>Modularised services into a basic microservices-style structure for maintainability.</li>
+              <li>Applied middleware for centralised request handling, logging and exception management.</li>
+              <li>Structured the code in Clean Architecture layers: controllers, services and repositories.</li>
+              <li>Used Entity Framework Core with SQL Server for data handling and relational mapping.</li>
+              <li>Connected the React front end to the APIs using Axios and the Fetch API.</li>
+              <li>Deployed backend services to Azure App Service with Azure SQL Database, and gained exposure to GitHub Actions pipelines.</li>
+            </ul>
+
+            <ul class="tags" aria-label="Technologies used">
+              <li class="tag">ASP.NET Core Web API</li><li class="tag">C#</li><li class="tag">React (basics)</li>
+              <li class="tag">Entity Framework Core</li><li class="tag">SQL Server</li><li class="tag">Azure</li>
+              <li class="tag">REST APIs</li>
+            </ul>
+            <!-- TODO: Add GitHub / live demo links here if available (same format as above). -->
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EDUCATION
+         ========================================================= -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container section-grid">
+        <div class="section-head"><span class="num">05</span><h2 id="education-title">Education</h2></div>
+        <div class="reveal">
+          <ul class="edu-list">
+            <li class="edu-item">
+              <div>
+                <h3>B.Tech, Electrical &amp; Electronics Engineering</h3>
+                <div class="inst">Jawaharlal Nehru Technological University Gurajada Vizianagaram (JNTUGV)</div>
+              </div>
+              <div class="edu-side">
+                <span class="role-dates">2021 – 2025</span>
+                <span class="edu-score">CGPA 7.93</span>
+              </div>
+            </li>
+            <li class="edu-item">
+              <div>
+                <h3>Intermediate (MPC)</h3>
+                <div class="inst">Sri Chaitanya Junior College</div>
+              </div>
+              <div class="edu-side">
+                <span class="role-dates">2019 – 2021</span>
+                <span class="edu-score">CGPA 8.37</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="languages">
+            <h3>Languages</h3>
+            <ul class="tags"><li class="tag">English</li><li class="tag">Telugu</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS: omitted because none are listed on the résumé.
+         Add a section with id="certifications" here if you earn any. -->
+
+    <!-- =========================================================
+         CONTACT (mailto only — GitHub Pages has no form backend)
+         ========================================================= -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container section-grid">
+        <div class="section-head"><span class="num">06</span><h2 id="contact-title">Contact</h2></div>
+        <div class="reveal">
+          <h3 style="font-size:1.5rem;margin-bottom:.75rem">Open to full-time developer opportunities</h3>
+          <p>
+            If you're a recruiter or hiring manager with a .NET or full-stack role that fits my background,
+            I'd be glad to hear from you. Email is the quickest way to reach me.
+          </p>
+
+          <ul class="contact-list">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-envelope"></use></svg><a href="mailto:katikadalakarthik123@gmail.com">katikadalakarthik123@gmail.com</a></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo-alt"></use></svg>Amalapuram, Andhra Pradesh, India</li>
+            <!-- PHONE: hidden by default. To show it, uncomment:
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telephone"></use></svg><a href="tel:+917036150649">+91 70361 50649</a></li>
+            -->
+            <!-- TODO: Add LinkedIn URL, then uncomment:
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg><a href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></li>
+            -->
+            <!-- TODO: Add GitHub URL, then uncomment:
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">GitHub profile</a></li>
+            -->
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:katikadalakarthik123@gmail.com?subject=Job%20opportunity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-envelope"></use></svg>Send an email</a>
+            <!-- Keep this filename in sync with the hero button. -->
+            <a class="btn btn-outline" href="Kartheek_Resume.pdf" download><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>Download résumé</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Katikadala Kartheek · Full Stack Developer, .NET &amp; React</p>
+      <a href="#home">Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg></a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SCRIPTS (minimal, no libraries)
+       ========================================================= -->
+  <script>
+    (function () {
+      document.body.classList.remove('no-js');
+
+      // Current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile menu
+      var toggle = document.querySelector('.nav-toggle');
+      var menu = document.getElementById('nav-links');
+      var icon = toggle.querySelector('use');
+
+      function setMenu(open) {
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        icon.setAttribute('href', open ? '#i-x-lg' : '#i-list');
+      }
+
+      toggle.addEventListener('click', function () {
+        setMenu(!menu.classList.contains('open'));
+      });
+
+      // Close menu after choosing a link, and on Escape
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
+      });
+
+      // Highlight the nav link for the section in view
+      var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+
+      if ('IntersectionObserver' in window) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (a) {
+                var active = a.getAttribute('href') === '#' + entry.target.id;
+                a.classList.toggle('active', active);
+                if (active) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+              });
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(function (s) { navObserver.observe(s); });
+
+        // Subtle reveal on scroll (skipped when reduced motion is preferred)
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var items = document.querySelectorAll('.reveal');
+        if (reduce) {
+          items.forEach(function (el) { el.classList.add('is-visible'); });
+        } else {
+          var revealObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+            });
+          }, { threshold: 0.12 });
+          items.forEach(function (el) { revealObserver.observe(el); });
+        }
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>
